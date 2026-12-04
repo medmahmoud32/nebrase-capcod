@@ -1,0 +1,12 @@
+#!/bin/sh
+# Crochet Git : après chaque commit du projet, le making-of se met à jour tout seul.
+# Installation dans le dépôt du projet (une fois), sans écraser ses propres crochets (husky…) :
+#   echo 'sh ../nebrase-capcod/hooks/post-commit' >> .husky/post-commit     (ou .git/hooks/post-commit)
+# 1. le commit devient un moment du journal (premier jet, marqué "auto")
+# 2. le reel du moment et le récapitulatif sont rendus en arrière-plan : le commit n'attend pas
+CAPCOD="$(cd "$(dirname "$0")/.." && pwd)"
+PROJET="$(git rev-parse --show-toplevel)"
+node "$CAPCOD/outils/collecter-git.mjs" "$PROJET" &&
+  (node "$CAPCOD/outils/rendre-reels.mjs" > "$CAPCOD/.cache/rendu.log" 2>&1 &&
+    node "$CAPCOD/outils/generer-site.mjs" >> "$CAPCOD/.cache/rendu.log" 2>&1 &)
+exit 0

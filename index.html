@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap ou pas cap ? Le making-of de la Nuit de l'Info, équipe Nebrase</title>
+<meta name="description" content="11 heures, 22 commits, 23 échecs : la Nuit de l'Info 2026 de l'équipe Nebrase racontée en défis, vidéos montées automatiquement depuis Git.">
+<meta property="og:title" content="Cap ou pas cap ? La Nuit de l'Info de Nebrase">
+<meta property="og:image" content="sorties/couvertures/recap.jpg">
+<meta name="theme-color" content="#0E2A38">
+<style>
+@font-face { font-family: "Darker Grotesque"; font-weight: 800; font-display: swap; src: url("assets/polices/darker-grotesque-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Darker Grotesque"; font-weight: 900; font-display: swap; src: url("assets/polices/darker-grotesque-latin-900-normal.woff2") format("woff2"); }
+@font-face { font-family: "Roboto"; font-weight: 400; font-display: swap; src: url("assets/polices/roboto-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Roboto"; font-weight: 700; font-display: swap; src: url("assets/polices/roboto-latin-700-normal.woff2") format("woff2"); }
+:root { --cyan: #00B3D0; --cyan-fonce: #007A90; --encre: #13384A; --nuit: #0E2A38; --rose: #C81968; --violet: #6E4FA0; --gris: #EDF2F4; --gris-texte: #51626B; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 400 1.0625rem/1.6 Roboto, system-ui, sans-serif; color: var(--encre); background: #F7FAFB; }
+h1, h2, h3 { font-family: "Darker Grotesque", sans-serif; font-weight: 900; line-height: .9; margin: 0; }
+a { color: var(--cyan-fonce); }
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+.enveloppe { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+header { background: var(--nuit); color: white; padding: 56px 0 64px; overflow: hidden; position: relative; }
+header::before { content: ""; position: absolute; width: 140%; height: 220px; left: -20%; top: 60px; background: var(--cyan); opacity: .12; transform: rotate(-12deg); }
+header .enveloppe { position: relative; }
+.surtitre { font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #8FE0EE; font-size: .85rem; margin: 0 0 18px; }
+h1 { font-size: clamp(4rem, 13vw, 9rem); }
+h1 span { color: var(--cyan); display: block; }
+.accroche { font-size: 1.3rem; max-width: 640px; margin: 22px 0 0; color: var(--gris); }
+.chiffres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 40px 0 0; padding: 0; list-style: none; }
+.chiffres li { border: 2px solid rgba(255,255,255,.18); border-radius: 14px; padding: 14px 18px; }
+.chiffres b { display: block; font: 900 3rem/1 "Darker Grotesque"; color: white; }
+.chiffres li:nth-child(4) b { color: #F5C6DC; }
+.chiffres span { color: #C2CFD6; font-size: .95rem; }
+.bouton { display: inline-block; margin-top: 32px; background: var(--cyan); color: var(--nuit); font-weight: 700; text-decoration: none; padding: 14px 26px; border-radius: 999px; }
+section { padding: 64px 0 8px; }
+h2 { font-size: clamp(2.6rem, 6vw, 4rem); margin-bottom: 12px; }
+h2 em { font-style: normal; color: var(--cyan-fonce); }
+.intro { max-width: 720px; color: var(--gris-texte); margin: 0 0 28px; }
+.recap { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 32px; align-items: center; }
+.recap video { width: 100%; border-radius: 18px; background: var(--nuit); aspect-ratio: 9 / 16; }
+.courbe { background: var(--nuit); border-radius: 18px; padding: 22px 18px 10px; }
+.courbe p { color: #C2CFD6; margin: 0 0 6px 8px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; }
+.courbe svg { width: 100%; height: auto; display: block; }
+.courbe .g { stroke: rgba(255,255,255,.08); stroke-width: 2; } .courbe .z { stroke: rgba(255,255,255,.3); stroke-width: 2; stroke-dasharray: 8 10; }
+.courbe .h { fill: #9AAAB3; font: 700 26px Roboto; text-anchor: middle; }
+.courbe .t { fill: none; stroke: white; stroke-width: 6; stroke-linecap: round; }
+.courbe circle { stroke: var(--nuit); stroke-width: 5; cursor: pointer; } .courbe .cap { fill: var(--cyan); } .courbe .pascap { fill: var(--rose); }
+.legende-courbe { display: flex; gap: 18px; color: #C2CFD6; font-size: .9rem; margin: 6px 8px 8px; }
+.legende-courbe i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; }
+.carte { background: white; border: 1px solid #DCE5E9; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; scroll-margin-top: 20px; }
+.carte video, .absente { width: 100%; aspect-ratio: 9 / 16; background: var(--nuit); display: block; }
+.absente { display: grid; place-items: center; color: #C2CFD6; }
+.corps { padding: 16px 18px 18px; }
+.meta { display: flex; justify-content: space-between; align-items: center; margin: 0 0 8px; font-weight: 700; color: var(--gris-texte); font-size: .9rem; }
+.verdict { font: 900 1.15rem/1 "Darker Grotesque"; padding: 4px 12px 7px; border-radius: 8px; letter-spacing: .02em; }
+.verdict.cap { background: var(--cyan); color: var(--nuit); } .verdict.pascap { background: var(--rose); color: white; }
+.carte h3 { font-weight: 800; font-size: 1.75rem; line-height: 1; margin-bottom: 8px; }
+.carte p { margin: 0 0 8px; font-size: .97rem; }
+.source { color: var(--gris-texte); font-size: .85rem !important; }
+details { margin-top: 6px; } summary { cursor: pointer; font-weight: 700; color: var(--cyan-fonce); font-size: .92rem; }
+pre { white-space: pre-wrap; font: .85rem/1.5 Roboto, sans-serif; background: var(--gris); padding: 10px 12px; border-radius: 10px; margin: 8px 0 0; }
+.etapes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 0; margin: 0; list-style: none; counter-reset: e; }
+.etapes li { background: white; border: 1px solid #DCE5E9; border-top: 6px solid var(--cyan); border-radius: 14px; padding: 18px; counter-increment: e; }
+.etapes li:nth-child(2) { border-top-color: var(--violet); } .etapes li:nth-child(3) { border-top-color: var(--rose); } .etapes li:nth-child(4) { border-top-color: var(--encre); }
+.etapes li::before { content: counter(e); font: 900 2.6rem/1 "Darker Grotesque"; color: var(--encre); display: block; }
+.etapes h3 { font-weight: 800; font-size: 1.5rem; margin: 6px 0 6px; }
+.etapes p { margin: 0; font-size: .95rem; color: var(--gris-texte); }
+code { font-size: .88em; background: var(--gris); padding: 1px 6px; border-radius: 6px; }
+footer { margin-top: 72px; background: var(--nuit); color: #C2CFD6; padding: 32px 0; font-size: .95rem; }
+footer a { color: #8FE0EE; }
+@media (max-width: 760px) {
+  .chiffres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .recap, .etapes { grid-template-columns: 1fr; }
+  .recap video { max-width: 340px; margin: 0 auto; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="enveloppe">
+    <p class="surtitre">Nuit de l'Info 2026 · équipe Nebrase · défi CAPCOD</p>
+    <h1>Cap ou <span>pas cap ?</span></h1>
+    <p class="accroche">Notre nuit racontée en défis. Chaque commit, chaque échec, chaque retour du testeur devient une vidéo, montée automatiquement à partir de notre historique Git.</p>
+    <ul class="chiffres">
+      <li><b>11 h</b><span>de nuit blanche</span></li>
+      <li><b>22</b><span>commits</span></li>
+      <li><b>948</b><span>commandes lancées</span></li>
+      <li><b>23</b><span>commandes ratées</span></li>
+    </ul>
+    
+  </div>
+</header>
+<main>
+  <section class="enveloppe" aria-labelledby="t-nuit">
+    <h2 id="t-nuit">La nuit en <em>30 secondes</em></h2>
+    <p class="intro">La courbe, c'est le moral de l'équipe : en haut ça passe, en bas ça casse. 12 fois cap, 7 fois pas cap. Touchez une pastille pour voir le moment.</p>
+    <div class="recap">
+      <div class="absente">Vidéo en cours de rendu</div>
+      <div class="courbe"><p>Le moral de l'équipe, de 17 h 30 à 5 h</p><svg viewBox="-30 -30 1020 390" role="img" aria-label="Courbe du moral de l'équipe de 17 h 30 à 5 h : 12 moments réussis, 7 ratés">
+  <line x1="41.73913043478261" y1="0" x2="41.73913043478261" y2="300" class="g"/><text x="41.73913043478261" y="340" class="h">18 h</text><line x1="208.69565217391303" y1="0" x2="208.69565217391303" y2="300" class="g"/><text x="208.69565217391303" y="340" class="h">20 h</text><line x1="375.6521739130435" y1="0" x2="375.6521739130435" y2="300" class="g"/><text x="375.6521739130435" y="340" class="h">22 h</text><line x1="542.6086956521739" y1="0" x2="542.6086956521739" y2="300" class="g"/><text x="542.6086956521739" y="340" class="h">00 h</text><line x1="709.5652173913043" y1="0" x2="709.5652173913043" y2="300" class="g"/><text x="709.5652173913043" y="340" class="h">02 h</text><line x1="876.5217391304348" y1="0" x2="876.5217391304348" y2="300" class="g"/><text x="876.5217391304348" y="340" class="h">04 h</text><line x1="0" y1="150" x2="960" y2="150" class="z"/>
+  <path d="M 0.0 150.0 C 7.2 139.5, 32.1 108.0, 43.2 87.0 C 54.4 66.0, 62.3 -7.5, 66.9 24.0 C 71.5 55.5, 57.5 234.0, 71.0 276.0 C 84.4 318.0, 123.0 318.0, 147.5 276.0 C 172.0 234.0, 206.2 66.0, 218.0 24.0 C 229.8 -18.0, 204.4 -7.5, 218.4 24.0 C 232.4 55.5, 277.3 202.5, 301.9 213.0 C 326.5 223.5, 322.6 76.5, 366.0 87.0 C 409.3 97.5, 526.4 255.0, 562.1 276.0 C 597.8 297.0, 571.6 255.0, 580.2 213.0 C 588.8 171.0, 602.4 55.5, 613.8 24.0 C 625.1 -7.5, 625.2 -7.5, 648.3 24.0 C 671.5 55.5, 733.0 213.0, 752.7 213.0 C 772.4 213.0, 756.3 55.5, 766.3 24.0 C 776.3 -7.5, 799.9 -18.0, 812.7 24.0 C 825.5 66.0, 833.2 265.5, 843.1 276.0 C 853.1 286.5, 864.6 129.0, 872.4 87.0 C 880.2 45.0, 878.6 24.0, 889.9 24.0 C 901.3 24.0, 932.1 76.5, 940.5 87.0" class="t"/><a href="#depart"><circle cx="43.2231884057971" cy="87" r="12" class="cap"><title>18:01 · CAP de partir d'un projet de 25 440 lignes qu'on n'a pas écrit ?</title></circle></a><a href="#squelette"><circle cx="66.92173913043479" cy="24" r="12" class="cap"><title>18:18 · CAP de monter 5 salles et 25 œuvres en un peu plus d'une heure ?</title></circle></a><a href="#pages-vide"><circle cx="70.95652173913044" cy="276" r="12" class="pascap"><title>18:21 · PAS CAP de déployer sur GitHub Pages du premier coup ?</title></circle></a><a href="#signalisation"><circle cx="147.47826086956522" cy="276" r="12" class="pascap"><title>19:16 · PAS CAP de faire du pair-à-pair avec les serveurs publics de y-webrtc ?</title></circle></a><a href="#debrancher"><circle cx="217.97101449275362" cy="24" r="12" class="cap"><title>20:06 · CAP de débrancher le serveur pour de vrai ?</title></circle></a><a href="#visite-groupe"><circle cx="218.38840579710146" cy="24" r="12" class="cap"><title>20:06 · CAP de visiter un musée à plusieurs, sans aucun serveur ?</title></circle></a><a href="#couleurs"><circle cx="301.9130434782609" cy="213" r="12" class="pascap"><title>21:07 · PAS CAP de garder les couleurs « par défaut » ?</title></circle></a><a href="#un-ecran"><circle cx="365.9594202898551" cy="87" r="12" class="cap"><title>21:53 · CAP de faire tenir une œuvre sur un seul écran de portable ?</title></circle></a><a href="#mode-simple"><circle cx="562.0869565217391" cy="276" r="12" class="pascap"><title>00:14 · PAS CAP de montrer le mode simple à minuit ?</title></circle></a><a href="#polices"><circle cx="580.1739130434783" cy="213" r="12" class="pascap"><title>00:27 · PAS CAP de choisir la police tout seul ?</title></circle></a><a href="#theme"><circle cx="613.7507246376812" cy="24" r="12" class="cap"><title>00:51 · CAP de refaire tout le thème à 1 h du matin ?</title></circle></a><a href="#voix"><circle cx="648.3478260869565" cy="24" r="12" class="cap"><title>01:16 · CAP de donner une vraie voix à chaque guide, sans serveur ?</title></circle></a><a href="#telephone"><circle cx="752.695652173913" cy="213" r="12" class="pascap"><title>02:31 · PAS CAP de ouvrir le musée sur un téléphone ?</title></circle></a><a href="#menage"><circle cx="766.2840579710146" cy="24" r="12" class="cap"><title>02:40 · CAP de supprimer 907 lignes à 2 h 40 du matin ?</title></circle></a><a href="#audioguide"><circle cx="812.6608695652175" cy="24" r="12" class="cap"><title>03:14 · CAP de un audioguide avec sous-titres synchronisés mot à mot ?</title></circle></a><a href="#ancienne-voix"><circle cx="843.1304347826087" cy="276" r="12" class="pascap"><title>03:36 · PAS CAP de croire qu'on avait tout nettoyé ?</title></circle></a><a href="#zero-robot"><circle cx="872.4173913043478" cy="87" r="12" class="cap"><title>03:57 · CAP de supprimer la dernière voix robot ?</title></circle></a><a href="#dernier-push"><circle cx="889.9014492753623" cy="24" r="12" class="cap"><title>04:09 · CAP de faire le dernier push à 4 h du matin ?</title></circle></a><a href="#second-defi"><circle cx="940.5217391304349" cy="87" r="12" class="cap"><title>04:46 · CAP de attaquer un deuxième défi à 4 h 46 ?</title></circle></a></svg>
+        <p class="legende-courbe"><span><i style="background:var(--cyan)"></i>Cap</span><span><i style="background:var(--rose)"></i>Pas cap</span></p></div>
+    </div>
+  </section>
+  <section class="enveloppe" aria-labelledby="t-moments">
+    <h2 id="t-moments">Les <em>19</em> moments</h2>
+    <p class="intro">Dans l'ordre de la nuit. Chaque vidéo dure 8 secondes, la légende TikTok est prête à copier.</p>
+    <div class="grille"><article class="carte" id="depart">
+      <video src="sorties/reels/depart.mp4" poster="sorties/couvertures/depart.jpg" controls playsinline preload="none" aria-label="Cap ou pas cap de partir d'un projet de 25 440 lignes qu'on n'a pas écrit ?"></video>
+      <div class="corps">
+        <p class="meta"><time datetime="2026-12-03T18:01:04+01:00">03 DÉC · 18:01</time>
+          <span class="verdict cap">CAP</span></p>
+        <h3>de partir d'un projet de 25 440 lignes qu'on n'a pas écrit ?</h3>
+        <p>Le dépôt de l'équipe arrive : 302 fichiers, un musée du futur à transformer en une nuit.</p>
+        <p class="source">commit <code>14c7a1e</code> · defi-p2p</p>
+        <details><summary>Légende TikTok</summary><pre>Cap ou pas cap de partir d'un projet de 25 440 lignes qu'on n'a pas écrit ? ✅ CAP
+
+18:01, en pleine Nuit de l'Info. Le dépôt de l'équipe arrive : 302 fichiers, un musée du futur à transformer en une nuit.
+
+Et toi, t'aurais été cap ? Réponds en commentaire 👇
+
+#capoupascap #nuitdelinfo #nuitdelinfo2026 #capcod #dev #hackathon #codinglife #etudiant #p2p</pre></details>
+      </div>
+    </article>
+<article class="carte" id="squelette">
+      <video src="sorties/reels/squelette.mp4" poster="sorties/couvertures/squelette.jpg" controls playsinline preload="none" aria-label="Cap ou pas cap de monter 5 salles et 25 œuvres en un peu plus d'une heure ?"></video>
+      <div class="corps">
+        <p class="meta"><time datetime="2026-12-03T18:18:06+01:00">03 DÉC · 18:18</time>
+          <span class="verdict cap">CAP</span></p>
+        <h3>de monter 5 salles et 25 œuvres en un peu plus d'une heure ?</h3>
+        <p>Le squelette du musée tient debout, navigation clavier comprise.</p>
+        <p class="source">commit <code>46424f9</code> · defi-p2p</p>
+        <details><summary>Légende TikTok</summary><pre>Cap ou pas cap de monter 5 salles et 25 œuvres en un peu plus d'une heure ? ✅ CAP
+
+18:18, en pleine Nuit de l'Info. Le squelette du musée tient debout, navigation clavier comprise.
+
+Et toi, t'aurais été cap ? Réponds en commentaire 👇
+
+#capoupascap #nuitdelinfo #nuitdelinfo2026 #capcod #dev #hackathon #codinglife #etudiant #p2p</pre></details>
+      </div>
+    </article>
+<article class="carte" id="pages-vide">
+      <video src="sorties/reels/pages-vide.mp4" poster="sorties/couvertures/pages-vide.jpg" controls playsinline preload="none" aria-label="Cap ou pas cap de déployer sur GitHub Pages du premier coup ?"></video>
+      <div class="corps">
+        <p class="meta"><time datetime="2026-12-03T18:21:00+01:00">03 DÉC · 18:21</time>
+          <span class="verdict pascap">PAS CAP</span></p>
+        <h3>de déployer sur GitHub Pages du premier coup ?</h3>
+        <p>On ouvre le lien, fiers. La page est vide. Le chemin de base du site n'était pas réglé.</p>
+        <p class="source">noté pendant la nuit</p>
+        <details><summary>Légende TikTok</summary><pre>Cap ou pas cap de déployer sur GitHub Pages du premier coup ? ❌ PAS CAP
+
+18:21, en pleine Nuit de l'Info. On ouvre le lien, fiers. La page est vide. Le chemin de base du site n'était pas réglé.
+
+Et toi, t'aurais été cap ? Réponds en commentaire 👇
+
+#capoupascap #nuitdelinfo #nuitdelinfo2026 #capcod #dev #hackathon #codinglife #etudiant #p2p</pre></details>
+      </div>
+    </article>
+<article class="carte" id="signalisation">
+      <video src="sorties/reels/signalisation.mp4" poster="sorties/couvertures/signalisation.jpg" controls playsinline preload="none" aria-label="Cap ou pas cap de faire du pair-à-pair avec les serveurs publics de y-webrtc ?"></video>
+      <div class="corps">
+        <p class="meta"><time datetime="2026-12-03T19:16:00+01:00">03 DÉC · 19:16</time>
+          <span class="verdict pascap">PAS CAP</span></p>
+        <h3>de faire du pair-à-pair avec les serveurs publics de y-webrtc ?</h3>
+        <p>Ils sont tous morts. Pire heure de la nuit : 9 commandes ratées en 60 minutes. On bascule sur Trystero et les relais Nostr.</p>
+        <p class="source">noté pendant la nuit</p>
+        <details><summary>Légende TikTok</summary><pre>Cap ou pas cap de faire du pair-à-pair avec les serveurs publics de y-webrtc ? ❌ PAS CAP
+
+19:16, en pleine Nuit de l'Info. Ils sont tous morts. Pire heure de la nuit : 9 commandes ratées en 60 minutes. On bascule sur Trystero et les relais Nostr.
+
+Et toi, t'aurais été cap ? Réponds en commentaire 👇
+
+#capoupascap #nuitdelinfo #nuitdelinfo2026 #capcod #dev #hackathon #codinglife #etudiant #p2p</pre></details>
+      </div>
+    </article>
+<article class="carte" id="debrancher">
+      <video src="sorties/reels/debrancher.mp4" poster="sorties/couvertures/debrancher.jpg" controls playsinline preload="none" aria-label="Cap ou pas cap de débrancher le serveur pour de vrai ?"></video>
+      <div class="corps">
+        <p class="meta"><time datetime="2026-12-03T20:06:40+01:00">03 DÉC · 20:06</time>
+          <span class="verdict cap">CAP</span></p>
+        <h3>de débrancher le serveur pour de vrai ?</h3>
+        <p>Supabase supprimé. Le livre d'or passe de navigateur à navigateur, sans base de données.</p>
+        <p class="source">commit <code>87cdb77</code> · defi-p2p</p>
+        <details><summary>Légende TikTok</summary><pre>Cap ou pas cap de débrancher le serveur pour de vrai ? ✅ CAP
+
+20:06, en pleine Nuit de l'Info. Supabase supprimé. Le livre d'or passe de navigateur à navigateur, sans base de données.
+
+Et toi, t'aurais été cap ? Réponds en commentaire 👇
+
+#capoupascap #nuitdelinfo #nuitdelinfo2026 #capcod #dev #hackathon #codinglife #etudiant #p2p</pre></details>
+      </div>
+    </article>
+<article class="carte" id="visite-groupe">
+      <video src="sorties/reels/visite-groupe.mp4" poster="sorties/couvertures/visite-groupe.jpg" controls playsinline preload="none" aria-label="Cap ou pas cap de visiter un musée à plusieurs, sans aucun serveur ?"></video>
+      <div class="corps">
+        <p class="meta"><time datetime="2026-12-03T20:06:58+01:00">03 DÉC · 20:06</time>
+          <span class="verdict cap">CAP</span></p>
+        <h3>de visiter un musée à plusieurs, sans aucun serveur ?</h3>
+        <p>Présence, discussion, et un guide que les autres suivent en direct : tout passe en P2P.</p>
+        <p class="source">commit <code>83ebd3e</code> · defi-p2p</p>
+        <details><summary>Légende TikTok</summary><pre>Cap ou pas cap de visiter un musée à plusieurs, sans aucun serveur ? ✅ CAP
+
+20:06, en pleine Nuit de l'Info. Présence, discussion, et un guide que les autres suivent en direct : tout passe en P2P.
+
+Et toi, t'aurais été cap ? Réponds en commentaire 👇
+
+#capoupascap #nuitdelinfo #nuitdelinfo2026 #capcod #dev #hackathon #codinglife #etudiant #p2p</pre></details>
+      </div>
+    </article>
+<article class="carte" id="couleurs">
+      <video src="sorties/reels/couleurs.mp4" poster="sorties/couvertures/couleurs.jpg" controls playsinline preload="none" aria-label="Cap ou pas cap de garder les couleurs « par défaut » ?"></video>
+      <div class="corps">
+        <p class="meta"><time datetime="2026-12-03T21:07:00+01:00">03 DÉC · 21:07</time>
+          <span class="verdict pascap">PAS CAP</span></p>
+        <h3>de garder les couleurs « par défaut » ?</h3>
+        <p>Refusé direct par le chef de projet. On repart sur la palette du commanditaire.</p>
+        <p class="source">commit <code>d816d80</code> · defi-p2p</p>
+        <details><summary>Légende TikTok</summary><pre>Cap ou pas cap de garder les couleurs « par défaut » ? ❌ PAS CAP
+
+21:07, en pleine Nuit de l'Info. Refusé direct par le chef de projet. On repart sur la palette du commanditaire.
+
+Et toi, t'aurais été cap ? Réponds en commentaire 👇
+
+#capoupascap #nuitdelinfo #nuitdelinfo2026 #capcod #dev #hackathon #codinglife #etudiant #p2p</pre></details>
+      </div>
+    </article>
+<article class="carte" id="un-ecran">
+      <video src="sorties/reels/un-ecran.mp4" poster="sorties/couvertures/un-ecran.jpg" controls playsinline preload="none" aria-label="Cap ou pas cap de faire tenir une œuvre sur un seul écran de portable ?"></video>
+      <div class="corps">
+        <p class="meta"><time datetime="2026-12-03T21:53:02+01:00">03 DÉC · 21:53</time>
+          <span class="verdict cap">CAP</span></p>
+        <h3>de faire tenir une œuvre sur un seul écran de portable ?</h3>
+        <p>Trois essais en 46 minutes (21:07, 21:29, 21:53). Le troisième passe, même zoomé à 150 %.</p>
+        <p class="source">commit <code>b7c2972</code> · defi-p2p</p>
+        <details><summary>Légende TikTok</summary><pre>Cap ou pas cap de faire tenir une œuvre sur un seul écran de portable ? ✅ CAP
+
+21:53, en pleine Nuit de l'Info. Trois essais en 46 minutes (21:07, 21:29, 21:53). Le troisième passe, même zoomé à 150 %.
+
+Et toi, t'aurais été cap ? Réponds en commentaire 👇
+
+#capoupascap #nuitdelinfo #nuitdelinfo2026 #capcod #dev #hackathon #codinglife #etudiant #p2p</pre></details>
+      </div>
+    </article>
+<article class="carte" id="mode-simple">
+      <video src="sorties/reels/mode-simple.mp4" poster="sorties/couvertures/mode-simple.jpg" controls playsinline preload="none" aria-label="Cap ou pas cap de montrer le mode simple à minuit ?"></video>
+      <div class="corps">
+        <p class="meta"><time datetime="2026-12-04T00:14:00+01:00">04 DÉC · 00:14</time>
+          <span class="verdict pascap">PAS CAP</span></p>
+        <h3>de montrer le mode simple à minuit ?</h3>
+        <p>Verdict du testeur : « une catastrophe ». Et le fond bouge quand on bouge la souris.</p>
+        <p class="source">noté pendant la nuit</p>
+        <details><summary>Légende TikTok</summary><pre>Cap ou pas cap de montrer le mode simple à minuit ? ❌ PAS CAP
+
+00:14, en pleine Nuit de l'Info. Verdict du testeur : « une catastrophe ». Et le fond bouge quand on bouge la souris.
+
+Et toi, t'aurais été cap ? Réponds en commentaire 👇
+
+#capoupascap #nuitdelinfo #nuitdelinfo2026 #capcod #dev #hackathon #codinglife #etudiant #p2p</pre></details>
+      </div>
+    </article>
+<article class="carte" id="polices">
+      <video src="sorties/reels/polices.mp4" poster="sorties/couvertures/polices.jpg" controls playsinline preload="none" aria-label="Cap ou pas cap de choisir la police tout seul ?"></video>
+      <div class="corps">
+        <p class="meta"><time datetime="2026-12-04T00:27:00+01:00">04 DÉC · 00:27</time>
+          <span class="verdict pascap">PAS CAP</span></p>
+        <h3>de choisir la police tout seul ?</h3>
+        <p>Refusée à 22:49, à 23:47, puis à 00:27 : « tu es fou ? ». Leçon : on montre des échantillons, l'équipe choisit.</p>
+        <p class="source">noté pendant la nuit</p>
+        <details><summary>Légende TikTok</summary><pre>Cap ou pas cap de choisir la police tout seul ? ❌ PAS CAP
+
+00:27, en pleine Nuit de l'Info. Refusée à 22:49, à 23:47, puis à 00:27 : « tu es fou ? ». Leçon : on montre des échantillons, l'équipe choisit.
+
+Et toi, t'aurais été cap ? Réponds en commentaire 👇
+
+#capoupascap #nuitdelinfo #nuitdelinfo2026 #capcod #dev #hackathon #codinglife #etudiant #p2p</pre></details>
+      </div>
+    </article>
+<article class="carte" id="theme">
+      <video src="sorties/reels/theme.mp4" poster="sorties/couvertures/theme.jpg" controls playsinline preload="none" aria-label="Cap ou pas cap de refaire tout le thème à 1 h du matin ?"></video>
+      <div class="corps">
+        <p class="meta"><time datetime="2026-12-04T00:51:08+01:00">04 DÉC · 00:51</time>
+          <span class="verdict cap">CAP</span></p>
+        <h3>de refaire tout le thème à 1 h du matin ?</h3>
+        <p>« Nuit de la Khaïma » : 41 fichiers retouchés, l'interface rangée, tout lisible.</p>
+        <p class="source">commit <code>b05f849</code> · defi-p2p</p>
+        <details><summary>Légende TikTok</summary><pre>Cap ou pas cap de refaire tout le thème à 1 h du matin ? ✅ CAP
+
+00:51, en pleine Nuit de l'Info. « Nuit de la Khaïma » : 41 fichiers retouchés, l'interface rangée, tout lisible.
+
+Et toi, t'aurais été cap ? Réponds en commentaire 👇
+
+#capoupascap #nuitdelinfo #nuitdelinfo2026 #capcod #dev #hackathon #codinglife #etudiant #p2p</pre></details>
+      </div>
+    </article>
+<article class="carte" id="voix">
+      <video src="sorties/reels/voix.mp4" poster="sorties/couvertures/voix.jpg" controls playsinline preload="none" aria-label="Cap ou pas cap de donner une vraie voix à chaque guide, sans serveur ?"></video>
+      <div class="corps">
+        <p class="meta"><time datetime="2026-12-04T01:16:00+01:00">04 DÉC · 01:16</time>
+          <span class="verdict cap">CAP</span></p>
+        <h3>de donner une vraie voix à chaque guide, sans serveur ?</h3>
+        <p>Voix ElevenLabs générées une fois, servies en fichiers statiques. Zéro appel au réseau pendant la visite.</p>
+        <p class="source">commit <code>7901ff2</code> · defi-p2p</p>
+        <details><summary>Légende TikTok</summary><pre>Cap ou pas cap de donner une vraie voix à chaque guide, sans serveur ? ✅ CAP
+
+01:16, en pleine Nuit de l'Info. Voix ElevenLabs générées une fois, servies en fichiers statiques. Zéro appel au réseau pendant la visite.
+
+Et toi, t'aurais été cap ? Réponds en commentaire 👇
+
+#capoupascap #nuitdelinfo #nuitdelinfo2026 #capcod #dev #hackathon #codinglife #etudiant #p2p</pre></details>
+      </div>
+    </article>
+<article class="carte" id="telephone">
+      <video src="sorties/reels/telephone.mp4" poster="sorties/couvertures/telephone.jpg" controls playsinline preload="none" aria-label="Cap ou pas cap de ouvrir le musée sur un téléphone ?"></video>
+      <div class="corps">
+        <p class="meta"><time datetime="2026-12-04T02:31:00+01:00">04 DÉC · 02:31</time>
+          <span class="verdict pascap">PAS CAP</span></p>
+        <h3>de ouvrir le musée sur un téléphone ?</h3>
+        <p>L'interface recouvre tout le musée. On ne voit plus rien.</p>
+        <p class="source">noté pendant la nuit</p>
+        <details><summary>Légende TikTok</summary><pre>Cap ou pas cap de ouvrir le musée sur un téléphone ? ❌ PAS CAP
+
+02:31, en pleine Nuit de l'Info. L'interface recouvre tout le musée. On ne voit plus rien.
+
+Et toi, t'aurais été cap ? Réponds en commentaire 👇
+
+#capoupascap #nuitdelinfo #nuitdelinfo2026 #capcod #dev #hackathon #codinglife #etudiant #p2p</pre></details>
+      </div>
+    </article>
+<article class="carte" id="menage">
+      <video src="sorties/reels/menage.mp4" poster="sorties/couvertures/menage.jpg" controls playsinline preload="none" aria-label="Cap ou pas cap de supprimer 907 lignes à 2 h 40 du matin ?"></video>
+      <div class="corps">
+        <p class="meta"><time datetime="2026-12-04T02:40:46+01:00">04 DÉC · 02:40</time>
+          <span class="verdict cap">CAP</span></p>
+        <h3>de supprimer 907 lignes à 2 h 40 du matin ?</h3>
+        <p>Musée dégagé sur téléphone, et grand ménage des fichiers inutiles.</p>
+        <p class="source">commit <code>f106e05</code> · defi-p2p</p>
+        <details><summary>Légende TikTok</summary><pre>Cap ou pas cap de supprimer 907 lignes à 2 h 40 du matin ? ✅ CAP
+
+02:40, en pleine Nuit de l'Info. Musée dégagé sur téléphone, et grand ménage des fichiers inutiles.
+
+Et toi, t'aurais été cap ? Réponds en commentaire 👇
+
+#capoupascap #nuitdelinfo #nuitdelinfo2026 #capcod #dev #hackathon #codinglife #etudiant #p2p</pre></details>
+      </div>
+    </article>
+<article class="carte" id="audioguide">
+      <video src="sorties/reels/audioguide.mp4" poster="sorties/couvertures/audioguide.jpg" controls playsinline preload="none" aria-label="Cap ou pas cap de un audioguide avec sous-titres synchronisés mot à mot ?"></video>
+      <div class="corps">
+        <p class="meta"><time datetime="2026-12-04T03:14:06+01:00">04 DÉC · 03:14</time>
+          <span class="verdict cap">CAP</span></p>
+        <h3>de un audioguide avec sous-titres synchronisés mot à mot ?</h3>
+        <p>La voix démarre à l'ouverture d'une œuvre, chaque mot s'allume au bon moment, le vent baisse quand elle parle.</p>
+        <p class="source">commit <code>fe71dc9</code> · defi-p2p</p>
+        <details><summary>Légende TikTok</summary><pre>Cap ou pas cap de un audioguide avec sous-titres synchronisés mot à mot ? ✅ CAP
+
+03:14, en pleine Nuit de l'Info. La voix démarre à l'ouverture d'une œuvre, chaque mot s'allume au bon moment, le vent baisse quand elle parle.
+
+Et toi, t'aurais été cap ? Réponds en commentaire 👇
+
+#capoupascap #nuitdelinfo #nuitdelinfo2026 #capcod #dev #hackathon #codinglife #etudiant #p2p</pre></details>
+      </div>
+    </article>
+<article class="carte" id="ancienne-voix">
+      <video src="sorties/reels/ancienne-voix.mp4" poster="sorties/couvertures/ancienne-voix.jpg" controls playsinline preload="none" aria-label="Cap ou pas cap de croire qu'on avait tout nettoyé ?"></video>
+      <div class="corps">
+        <p class="meta"><time datetime="2026-12-04T03:36:00+01:00">04 DÉC · 03:36</time>
+          <span class="verdict pascap">PAS CAP</span></p>
+        <h3>de croire qu'on avait tout nettoyé ?</h3>
+        <p>« Le mode simple utilise encore l'ancienne voix !!! » Il restait la voix robot du navigateur, cachée dans « Tout lire ».</p>
+        <p class="source">noté pendant la nuit</p>
+        <details><summary>Légende TikTok</summary><pre>Cap ou pas cap de croire qu'on avait tout nettoyé ? ❌ PAS CAP
+
+03:36, en pleine Nuit de l'Info. « Le mode simple utilise encore l'ancienne voix !!! » Il restait la voix robot du navigateur, cachée dans « Tout lire ».
+
+Et toi, t'aurais été cap ? Réponds en commentaire 👇
+
+#capoupascap #nuitdelinfo #nuitdelinfo2026 #capcod #dev #hackathon #codinglife #etudiant #p2p</pre></details>
+      </div>
+    </article>
+<article class="carte" id="zero-robot">
+      <video src="sorties/reels/zero-robot.mp4" poster="sorties/couvertures/zero-robot.jpg" controls playsinline preload="none" aria-label="Cap ou pas cap de supprimer la dernière voix robot ?"></video>
+      <div class="corps">
+        <p class="meta"><time datetime="2026-12-04T03:57:03+01:00">04 DÉC · 03:57</time>
+          <span class="verdict cap">CAP</span></p>
+        <h3>de supprimer la dernière voix robot ?</h3>
+        <p>Plus aucune voix de synthèse. Un texte sans voix enregistrée n'a simplement plus de bouton.</p>
+        <p class="source">commit <code>9345dc8</code> · defi-p2p</p>
+        <details><summary>Légende TikTok</summary><pre>Cap ou pas cap de supprimer la dernière voix robot ? ✅ CAP
+
+03:57, en pleine Nuit de l'Info. Plus aucune voix de synthèse. Un texte sans voix enregistrée n'a simplement plus de bouton.
+
+Et toi, t'aurais été cap ? Réponds en commentaire 👇
+
+#capoupascap #nuitdelinfo #nuitdelinfo2026 #capcod #dev #hackathon #codinglife #etudiant #p2p</pre></details>
+      </div>
+    </article>
+<article class="carte" id="dernier-push">
+      <video src="sorties/reels/dernier-push.mp4" poster="sorties/couvertures/dernier-push.jpg" controls playsinline preload="none" aria-label="Cap ou pas cap de faire le dernier push à 4 h du matin ?"></video>
+      <div class="corps">
+        <p class="meta"><time datetime="2026-12-04T04:09:37+01:00">04 DÉC · 04:09</time>
+          <span class="verdict cap">CAP</span></p>
+        <h3>de faire le dernier push à 4 h du matin ?</h3>
+        <p>Règles revérifiées une par une, test P2P sur le vrai site entre deux navigateurs. Déploiement : succès.</p>
+        <p class="source">commit <code>f30eea0</code> · defi-p2p</p>
+        <details><summary>Légende TikTok</summary><pre>Cap ou pas cap de faire le dernier push à 4 h du matin ? ✅ CAP
+
+04:09, en pleine Nuit de l'Info. Règles revérifiées une par une, test P2P sur le vrai site entre deux navigateurs. Déploiement : succès.
+
+Et toi, t'aurais été cap ? Réponds en commentaire 👇
+
+#capoupascap #nuitdelinfo #nuitdelinfo2026 #capcod #dev #hackathon #codinglife #etudiant #p2p</pre></details>
+      </div>
+    </article>
+<article class="carte" id="second-defi">
+      <video src="sorties/reels/second-defi.mp4" poster="sorties/couvertures/second-defi.jpg" controls playsinline preload="none" aria-label="Cap ou pas cap de attaquer un deuxième défi à 4 h 46 ?"></video>
+      <div class="corps">
+        <p class="meta"><time datetime="2026-12-04T04:46:00+01:00">04 DÉC · 04:46</time>
+          <span class="verdict cap">CAP</span></p>
+        <h3>de attaquer un deuxième défi à 4 h 46 ?</h3>
+        <p>Celui-ci. La vidéo que vous regardez a été montée par nos scripts, à partir de notre historique.</p>
+        <p class="source">noté pendant la nuit</p>
+        <details><summary>Légende TikTok</summary><pre>Cap ou pas cap de attaquer un deuxième défi à 4 h 46 ? ✅ CAP
+
+04:46, en pleine Nuit de l'Info. Celui-ci. La vidéo que vous regardez a été montée par nos scripts, à partir de notre historique.
+
+Et toi, t'aurais été cap ? Réponds en commentaire 👇
+
+#capoupascap #nuitdelinfo #nuitdelinfo2026 #capcod #dev #hackathon #codinglife #etudiant #p2p</pre></details>
+      </div>
+    </article></div>
+  </section>
+  <section class="enveloppe" aria-labelledby="t-auto">
+    <h2 id="t-auto">Comment c'est <em>automatisé</em></h2>
+    <p class="intro">Le but : que le making-of se fasse tout seul, pour garder notre temps pour coder et répondre aux commentaires.</p>
+    <ol class="etapes">
+      <li><h3>On commit</h3><p>Un crochet Git <code>post-commit</code> ajoute le commit au journal : heure, message, lignes ajoutées et supprimées.</p></li>
+      <li><h3>L'IA écrit le défi</h3><p>La compétence <code>cap-ou-pas-cap</code> transforme le message du commit en défi drôle, sans inventer aucun fait.</p></li>
+      <li><h3>La vidéo se monte</h3><p>Un navigateur sans écran filme la page image par image, ffmpeg encode le MP4 1080 × 1920. Couverture et légende en prime.</p></li>
+      <li><h3>Un humain publie</h3><p>On poste, on répond aux commentaires, on joue le jeu. L'automatisation fait le reste, ce site compris.</p></li>
+    </ol>
+  </section>
+</main>
+<footer>
+  <div class="enveloppe">
+    Couleurs et polices de CAPCOD. Le code de l'automatisation (crochets, compétence IA, rendu vidéo) :
+    <a href="https://github.com/medmahmoud32/nebrase-capcod">github.com/medmahmoud32/nebrase-capcod</a>.
+    Le projet raconté : <a href="https://medmahmoud32.github.io/nebrase-axopen/">Khaïma 2046</a>.
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "source": "Commandes lancées pendant la nuit (build, tests, déploiements, captures…), comptées heure par heure par le crochet hooks/compter-commande.mjs ; les heures avant son installation ont été recomptées à partir des journaux de session.",
+  "commits": 22,
+  "heures": [
+    { "heure": "2026-12-03T16:00:00+01:00", "commandes": 2, "echecs": 0 },
+    { "heure": "2026-12-03T17:00:00+01:00", "commandes": 2, "echecs": 0 },
+    { "heure": "2026-12-03T18:00:00+01:00", "commandes": 52, "echecs": 4 },
+    { "heure": "2026-12-03T19:00:00+01:00", "commandes": 80, "echecs": 9 },
+    { "heure": "2026-12-03T20:00:00+01:00", "commandes": 18, "echecs": 0 },
+    { "heure": "2026-12-03T21:00:00+01:00", "commandes": 118, "echecs": 0 },
+    { "heure": "2026-12-03T22:00:00+01:00", "commandes": 77, "echecs": 2 },
+    { "heure": "2026-12-03T23:00:00+01:00", "commandes": 157, "echecs": 1 },
+    { "heure": "2026-12-04T00:00:00+01:00", "commandes": 117, "echecs": 2 },
+    { "heure": "2026-12-04T01:00:00+01:00", "commandes": 148, "echecs": 3 },
+    { "heure": "2026-12-04T02:00:00+01:00", "commandes": 68, "echecs": 1 },
+    { "heure": "2026-12-04T03:00:00+01:00", "commandes": 86, "echecs": 1 },
+    { "heure": "2026-12-04T04:00:00+01:00", "commandes": 23, "echecs": 0 }
+  ]
+}

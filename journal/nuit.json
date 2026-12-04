@@ -1,0 +1,185 @@
+[
+  {
+    "id": "depart",
+    "date": "2026-12-03T18:01:04+01:00",
+    "verdict": "cap",
+    "humeur": 1,
+    "defi": "partir d'un projet de 25 440 lignes qu'on n'a pas écrit ?",
+    "detail": "Le dépôt de l'équipe arrive : 302 fichiers, un musée du futur à transformer en une nuit.",
+    "chiffre": "302 fichiers",
+    "source": { "depot": "defi-p2p", "sha": "14c7a1e" }
+  },
+  {
+    "id": "squelette",
+    "date": "2026-12-03T18:18:06+01:00",
+    "verdict": "cap",
+    "humeur": 2,
+    "defi": "monter 5 salles et 25 œuvres en un peu plus d'une heure ?",
+    "detail": "Le squelette du musée tient debout, navigation clavier comprise.",
+    "chiffre": "+2 519 lignes",
+    "source": { "depot": "defi-p2p", "sha": "46424f9" }
+  },
+  {
+    "id": "pages-vide",
+    "date": "2026-12-03T18:21:00+01:00",
+    "verdict": "pascap",
+    "humeur": -2,
+    "defi": "déployer sur GitHub Pages du premier coup ?",
+    "detail": "On ouvre le lien, fiers. La page est vide. Le chemin de base du site n'était pas réglé.",
+    "chiffre": "0 pixel affiché"
+  },
+  {
+    "id": "signalisation",
+    "date": "2026-12-03T19:16:00+01:00",
+    "verdict": "pascap",
+    "humeur": -2,
+    "defi": "faire du pair-à-pair avec les serveurs publics de y-webrtc ?",
+    "detail": "Ils sont tous morts. Pire heure de la nuit : 9 commandes ratées en 60 minutes. On bascule sur Trystero et les relais Nostr.",
+    "chiffre": "9 échecs en 1 h"
+  },
+  {
+    "id": "debrancher",
+    "date": "2026-12-03T20:06:40+01:00",
+    "verdict": "cap",
+    "humeur": 2,
+    "defi": "débrancher le serveur pour de vrai ?",
+    "detail": "Supabase supprimé. Le livre d'or passe de navigateur à navigateur, sans base de données.",
+    "chiffre": "−1 145 lignes",
+    "source": { "depot": "defi-p2p", "sha": "87cdb77" }
+  },
+  {
+    "id": "visite-groupe",
+    "date": "2026-12-03T20:06:58+01:00",
+    "verdict": "cap",
+    "humeur": 2,
+    "defi": "visiter un musée à plusieurs, sans aucun serveur ?",
+    "detail": "Présence, discussion, et un guide que les autres suivent en direct : tout passe en P2P.",
+    "chiffre": "+961 lignes",
+    "source": { "depot": "defi-p2p", "sha": "83ebd3e" }
+  },
+  {
+    "id": "couleurs",
+    "date": "2026-12-03T21:07:00+01:00",
+    "verdict": "pascap",
+    "humeur": -1,
+    "defi": "garder les couleurs « par défaut » ?",
+    "detail": "Refusé direct par le chef de projet. On repart sur la palette du commanditaire.",
+    "chiffre": "1 palette à la poubelle",
+    "source": { "depot": "defi-p2p", "sha": "d816d80" }
+  },
+  {
+    "id": "un-ecran",
+    "date": "2026-12-03T21:53:02+01:00",
+    "verdict": "cap",
+    "humeur": 1,
+    "defi": "faire tenir une œuvre sur un seul écran de portable ?",
+    "detail": "Trois essais en 46 minutes (21:07, 21:29, 21:53). Le troisième passe, même zoomé à 150 %.",
+    "chiffre": "3 essais",
+    "source": { "depot": "defi-p2p", "sha": "b7c2972" }
+  },
+  {
+    "id": "polices",
+    "date": "2026-12-04T00:27:00+01:00",
+    "verdict": "pascap",
+    "humeur": -1,
+    "defi": "choisir la police tout seul ?",
+    "detail": "Refusée à 22:49, à 23:47, puis à 00:27 : « tu es fou ? ». Leçon : on montre des échantillons, l'équipe choisit.",
+    "chiffre": "3 refus"
+  },
+  {
+    "id": "mode-simple",
+    "date": "2026-12-04T00:14:00+01:00",
+    "verdict": "pascap",
+    "humeur": -2,
+    "defi": "montrer le mode simple à minuit ?",
+    "detail": "Verdict du testeur : « une catastrophe ». Et le fond bouge quand on bouge la souris.",
+    "chiffre": "1 catastrophe"
+  },
+  {
+    "id": "theme",
+    "date": "2026-12-04T00:51:08+01:00",
+    "verdict": "cap",
+    "humeur": 2,
+    "defi": "refaire tout le thème à 1 h du matin ?",
+    "detail": "« Nuit de la Khaïma » : 41 fichiers retouchés, l'interface rangée, tout lisible.",
+    "chiffre": "41 fichiers",
+    "source": { "depot": "defi-p2p", "sha": "b05f849" }
+  },
+  {
+    "id": "voix",
+    "date": "2026-12-04T01:16:00+01:00",
+    "verdict": "cap",
+    "humeur": 2,
+    "defi": "donner une vraie voix à chaque guide, sans serveur ?",
+    "detail": "Voix ElevenLabs générées une fois, servies en fichiers statiques. Zéro appel au réseau pendant la visite.",
+    "chiffre": "37 voix",
+    "source": { "depot": "defi-p2p", "sha": "7901ff2" }
+  },
+  {
+    "id": "telephone",
+    "date": "2026-12-04T02:31:00+01:00",
+    "verdict": "pascap",
+    "humeur": -1,
+    "defi": "ouvrir le musée sur un téléphone ?",
+    "detail": "L'interface recouvre tout le musée. On ne voit plus rien.",
+    "chiffre": "100 % de l'écran caché"
+  },
+  {
+    "id": "menage",
+    "date": "2026-12-04T02:40:46+01:00",
+    "verdict": "cap",
+    "humeur": 2,
+    "defi": "supprimer 907 lignes à 2 h 40 du matin ?",
+    "detail": "Musée dégagé sur téléphone, et grand ménage des fichiers inutiles.",
+    "chiffre": "−907 lignes",
+    "source": { "depot": "defi-p2p", "sha": "f106e05" }
+  },
+  {
+    "id": "audioguide",
+    "date": "2026-12-04T03:14:06+01:00",
+    "verdict": "cap",
+    "humeur": 2,
+    "defi": "un audioguide avec sous-titres synchronisés mot à mot ?",
+    "detail": "La voix démarre à l'ouverture d'une œuvre, chaque mot s'allume au bon moment, le vent baisse quand elle parle.",
+    "chiffre": "mot à mot",
+    "source": { "depot": "defi-p2p", "sha": "fe71dc9" }
+  },
+  {
+    "id": "ancienne-voix",
+    "date": "2026-12-04T03:36:00+01:00",
+    "verdict": "pascap",
+    "humeur": -2,
+    "defi": "croire qu'on avait tout nettoyé ?",
+    "detail": "« Le mode simple utilise encore l'ancienne voix !!! » Il restait la voix robot du navigateur, cachée dans « Tout lire ».",
+    "chiffre": "3 points d'exclamation"
+  },
+  {
+    "id": "zero-robot",
+    "date": "2026-12-04T03:57:03+01:00",
+    "verdict": "cap",
+    "humeur": 1,
+    "defi": "supprimer la dernière voix robot ?",
+    "detail": "Plus aucune voix de synthèse. Un texte sans voix enregistrée n'a simplement plus de bouton.",
+    "chiffre": "0 robot",
+    "source": { "depot": "defi-p2p", "sha": "9345dc8" }
+  },
+  {
+    "id": "dernier-push",
+    "date": "2026-12-04T04:09:37+01:00",
+    "verdict": "cap",
+    "humeur": 2,
+    "defi": "faire le dernier push à 4 h du matin ?",
+    "detail": "Règles revérifiées une par une, test P2P sur le vrai site entre deux navigateurs. Déploiement : succès.",
+    "chiffre": "22 commits",
+    "source": { "depot": "defi-p2p", "sha": "f30eea0" }
+  },
+  {
+    "id": "second-defi",
+    "date": "2026-12-04T04:46:00+01:00",
+    "verdict": "cap",
+    "humeur": 1,
+    "defi": "attaquer un deuxième défi à 4 h 46 ?",
+    "detail": "Celui-ci. La vidéo que vous regardez a été montée par nos scripts, à partir de notre historique.",
+    "chiffre": "3 h avant la fin"
+  }
+]
