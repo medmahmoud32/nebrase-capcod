@@ -7,7 +7,7 @@ Notre nuit racontée en défis : chaque commit, chaque échec, chaque retour du 
 Les vidéos sont **montées automatiquement à partir de notre historique Git**, pour garder notre temps pour coder et répondre à la communauté.
 
 - **Site de la série** (toutes les vidéos, la courbe, les légendes) : https://medmahmoud32.github.io/nebrase-capcod/
-- **TikTok** : _lien du compte à ajouter ici et dans `journal/reseaux.json`_
+- **TikTok** : [@un_random_kown](https://www.tiktok.com/@un_random_kown) · première vidéo, le récapitulatif : https://vm.tiktok.com/ZGd4hcxnf/
 - **Le projet raconté** : [Khaïma 2046](https://medmahmoud32.github.io/nebrase-axopen/), notre réponse au sujet national et au défi AXOPEN.
 
 ## L'accroche
