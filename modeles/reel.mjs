@@ -275,7 +275,7 @@ export function pageRecap(tous, stats, polices) {
     <div class="titre l anim" style="animation: claque .45s 1s both">${stats.commits} commits.</div>
     <div class="titre l anim" style="animation: claque .45s 1.8s both">${stats.echecs} échecs.</div>
   </div>
-  <div class="titre titre-courbe anim">Cap ou <span>pas cap</span> ?</div>
+  <div class="titre titre-courbe anim">Cap ou <span>pas&nbsp;cap</span>&nbsp;?</div>
   <div class="moments">${legendes}</div>
   <div class="bloc-courbe anim" style="animation: apparait .5s 3.9s both">
     <p class="legende-courbe">Le moral de l'équipe, heure par heure</p>
